@@ -11,7 +11,7 @@ function fmt(s){var m=Math.floor(s/60),x=s%60;return bn(m)+':'+bn(x<10?'0'+x:x)}
 function cnt(o){return Object.keys(o).filter(function(k){return M[k]}).length}
 function stop(){if(tm){clearInterval(tm);tm=null}}
 function init(){
- fetch('data/questions.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ fetch('questions.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   CH=d.chapters;Q=[];M={};CH.forEach(function(c,i){c.questions.forEach(function(q){q.ch=i;Q.push(q);M[q.id]=q})});home();
  }).catch(function(){A.innerHTML='<p class="c">প্রশ্ন লোড করা যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।</p><button class="btn" data-a="retry">আবার চেষ্টা করুন</button>'});
 }

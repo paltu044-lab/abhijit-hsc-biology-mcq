@@ -3,10 +3,7 @@
 সাধারণ HTML, CSS ও JavaScript দিয়ে তৈরি। কোনো লগইন, API key বা ডাটাবেস লাগে না।
 
 ## ফাইল
-- `index.html`, `css/style.css`, `js/app.js` : অ্যাপ
-- `data/questions.json` : সব প্রশ্ন
-- `sw.js`, `manifest.webmanifest`, `icons/` : অফলাইন ও ইনস্টলের জন্য
-- `netlify.toml` : Netlify সেটিং
+সব ফাইল একই জায়গায় (কোনো ফোল্ডার নেই): `index.html`, `style.css`, `app.js`, `questions.json` (সব প্রশ্ন), `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `netlify.toml`।
 
 ## প্রশ্ন যোগ করা
 `data/questions.json`-এ সংশ্লিষ্ট অধ্যায়ের `questions` তালিকায় লিখুন:
@@ -16,7 +13,7 @@
 ## GitHub-এ আপলোড (কোড না জেনেও)
 1. github.com-এ লগইন করে **New repository** চাপুন, নাম দিন `hsc-biology-mcq`, **Create repository** চাপুন।
 2. **uploading an existing file** লিংকে চাপুন।
-3. জিপ খুলে ভেতরের সব ফাইল ও ফোল্ডার (`css`, `js`, `data`, `icons` সহ) টেনে এনে ছাড়ুন।
+3. জিপ খুলে ভেতরের সব ফাইল ও ফোল্ডার টেনে এনে ছাড়ুন।
 4. **Commit changes** চাপুন।
 
 ## Netlify-তে চালু করা

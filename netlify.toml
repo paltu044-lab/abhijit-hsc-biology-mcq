@@ -5,6 +5,6 @@
   [headers.values]
     Cache-Control = "no-cache"
 [[headers]]
-  for = "/data/*"
+  for = "/questions.json"
   [headers.values]
     Cache-Control = "no-cache"
