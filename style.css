@@ -25,3 +25,4 @@ button:focus-visible{outline:3px solid var(--pri2);outline-offset:2px}
 @media (prefers-color-scheme:dark){.link{color:#7fd1ab}}
 .tm{font-weight:700;color:var(--ink)}.big{font-size:2.6rem;font-weight:800;text-align:center;margin:10px 0 0}
 .note{color:var(--mute);font-size:.85rem;margin-top:18px}.tag{font-weight:700}.tag.ok{color:var(--ok)}.tag.no{color:var(--bad)}
+a.btn{text-decoration:none;text-align:center;line-height:1.4;display:flex;align-items:center;justify-content:center;margin-top:12px}
