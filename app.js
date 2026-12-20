@@ -11,13 +11,14 @@ function fmt(s){var m=Math.floor(s/60),x=s%60;return bn(m)+':'+bn(x<10?'0'+x:x)}
 function cnt(o){return Object.keys(o).filter(function(k){return M[k]}).length}
 function stop(){if(tm){clearInterval(tm);tm=null}}
 function init(){
- fetch('questions.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ fetch('questions.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
   CH=d.chapters;Q=[];M={};CH.forEach(function(c,i){c.questions.forEach(function(q){q.ch=i;Q.push(q);M[q.id]=q})});home();
  }).catch(function(){A.innerHTML='<p class="c">প্রশ্ন লোড করা যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।</p><button class="btn" data-a="retry">আবার চেষ্টা করুন</button>'});
 }
 function pp(){var a=[];CH.forEach(function(c){if(a.indexOf(c.paper)<0)a.push(c.paper)});return a}
 function chbtn(c,j){var k=c.questions.length,d=c.questions.filter(function(q){return S.d[q.id]!==undefined}).length;
  return '<button class="ch" data-a="ch" data-v="'+j+'"'+(k?'':' disabled')+'><div class="r"><span>'+bn(c.n)+'. '+esc(c.name)+'</span><b>'+bn(d)+'/'+bn(k)+'</b></div><small>'+(k?'প্রস্তুত প্রশ্ন '+bn(k)+'টি':'প্রশ্ন এখনো যোগ হয়নি')+'</small><div class="bar"><span style="width:'+(k?d/k*100:0)+'%"></span></div></button>'}
+function ssb(){var o={};Q.forEach(function(q){if(q.set)o[q.set]=(o[q.set]||0)+1});return Object.keys(o).map(function(k){return '<button class="ch" data-a="mset" data-v="'+k+'"><div class="r"><span>মডেল সেট '+bn(k)+' ('+bn(o[k])+' নম্বর, '+bn(o[k])+' মিনিট)</span></div><small>নির্ধারিত প্রশ্ন, দুই পত্র থেকে</small></button>'}).join('')}
 function home(){
  stop();st=null;lp=null;
  var tot=Q.length,n=Math.min(30,tot),h='<div class="hero"><h1>অভিজিতের জীব বিজ্ঞান</h1><p>HSC ১ম ও ২য় পত্র: MCQ অনুশীলন ও মডেল টেস্ট</p><div class="stats"><div><b>'+bn(tot)+'</b>মোট প্রশ্ন</div><div><b>'+bn(cnt(S.d))+'</b>সম্পন্ন</div><div><b>'+bn(CH.length)+'</b>অধ্যায়</div></div><small>এখন প্রস্তুত প্রশ্ন: '+bn(tot)+'টি; আরও যোগ হবে</small></div><h2>পত্র বেছে নিন</h2><div class="grid">';
@@ -25,7 +26,7 @@ function home(){
   h+='<button class="ch" data-a="paper" data-v="'+i+'"><div class="r"><span><b>'+esc(p)+'</b></span><b>'+bn(d)+'/'+bn(k)+'</b></div><small>'+bn(m)+'টি অধ্যায় · প্রস্তুত প্রশ্ন '+bn(k)+'টি</small><div class="bar"><span style="width:'+(k?d/k*100:0)+'%"></span></div></button>'});
  var w=cnt(S.w),b=cnt(S.bm),last=S.t.length?S.t[S.t.length-1]:null;
  h+='</div><h2>পরীক্ষা ও তালিকা</h2><div class="grid"><button class="ch" data-a="test"'+(tot?'':' disabled')+'><div class="r"><span>মডেল টেস্ট ('+bn(n)+' নম্বর, '+bn(n)+' মিনিট)</span></div>'+(last?'<small>সর্বশেষ ফল: '+bn(last.s)+'/'+bn(last.n)+'</small>':'<small>দুই পত্র থেকে এলোমেলো প্রশ্ন</small>')+'</button>'
- +'<button class="ch" data-a="wr"'+(w?'':' disabled')+'><div class="r"><span>ভুল উত্তরের অনুশীলন</span><b>'+bn(w)+'</b></div></button><button class="ch" data-a="bk"'+(b?'':' disabled')+'><div class="r"><span>বুকমার্ক করা প্রশ্ন</span><b>'+bn(b)+'</b></div></button></div>';
+ +ssb()+'<button class="ch" data-a="wr"'+(w?'':' disabled')+'><div class="r"><span>ভুল উত্তরের অনুশীলন</span><b>'+bn(w)+'</b></div></button><button class="ch" data-a="bk"'+(b?'':' disabled')+'><div class="r"><span>বুকমার্ক করা প্রশ্ন</span><b>'+bn(b)+'</b></div></button></div>';
  if(inst)h+='<button class="btn" data-a="inst">ফোনে অ্যাপ ইনস্টল করুন</button>';
  h+='<button class="btn alt" data-a="reset">অগ্রগতি মুছে ফেলুন</button><p class="note">অগ্রগতি ও বুকমার্ক শুধু এই ডিভাইসে সংরক্ষিত থাকে। প্রশ্নগুলো বোর্ড পরীক্ষায় আসবে এমন কোনো নিশ্চয়তা নেই; পাঠ্যবইয়ের সাথে মিলিয়ে পড়ুন।</p>';
  A.innerHTML=h;window.scrollTo(0,0);
@@ -99,7 +100,7 @@ var act={
  ch:function(v){run(CH[v].questions.map(function(q){return q.id}),CH[v].name,'p')},
  wr:function(){run(list(S.w),'ভুল উত্তর','p')},
  bk:function(){run(list(S.bm),'বুকমার্ক','p')},
- test:function(){modelTest()},ptest:function(v){modelTest(v)},paper:function(v){history.pushState({v:0},'');paperView(+v)},
+ test:function(){modelTest()},mset:function(v){run(sh(Q.filter(function(q){return String(q.set)===v}).map(function(q){return q.id})),'মডেল সেট','t')},ptest:function(v){modelTest(v)},paper:function(v){history.pushState({v:0},'');paperView(+v)},
  again:function(){run(sh(st.ids),st.title,'p')},
  pick:function(v){var id=st.ids[st.i];if(st.chk[id])return;st.sel[id]=+v;qview()},
  chk:function(){var id=st.ids[st.i],q=M[id];st.chk[id]=true;mark(id,st.sel[id]===q.a);save();qview()},
